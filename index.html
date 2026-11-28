@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FDARadar — Anytime-Valid Sequential Pharmacovigilance &amp; Safety-Signal Auditor (Lean 4)</title>
+<meta name="description" content="Machine-checked Lean 4.36.0 proofs (48 public theorems, 0 sorry) unifying Manski-Rosenbaum 2x2 notoriety envelopes, Gamma-robust anytime-valid e-processes, Weber-invariant velocity, and 4-pillar SIPS_infty minimax safety veto over real openFDA FAERS &amp; ClinicalTrials.gov data." />
+<link rel="alternate" type="text/plain" title="LLMs AEO Context" href="./llms.txt" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "FDARadar: Anytime-Valid Sequential Pharmacovigilance with Manski-Rosenbaum Notoriety Envelopes and Chebyshev Minimax Safety Vetoes",
+  "author": {
+    "@type": "Person",
+    "name": "Fabien Pierret",
+    "sameAs": "https://orcid.org/0009-0001-1223-2170"
+  },
+  "datePublished": "2026-11-27",
+  "url": "https://fabien-pierret.github.io/fdaradar-safety/",
+  "codeRepository": "https://github.com/fabien-pierret/fdaradar-safety",
+  "keywords": ["Pharmacovigilance", "FAERS", "openFDA", "Anytime-Valid Inference", "E-Process", "Manski-Rosenbaum Sensitivity Analysis", "Weber Effect", "Minimax Veto", "Lean 4", "Formal Verification", "ClinicalTrials.gov"]
+}
+</script>
+<style>
+  :root { --bg:#080b11; --card:#101520; --border:#232d42; --text:#f3f6fb; --muted:#93a3bc; --accent:#14b8a6; --blue:#60a5fa; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Inter",Arial,sans-serif; line-height:1.65; }
+  .wrap { max-width:980px; margin:0 auto; padding:42px 22px 84px; }
+  h1 { font-size:clamp(28px,4vw,42px); line-height:1.12; margin:12px 0 14px; }
+  h1 span { color:var(--accent); }
+  h2 { font-size:21px; margin:34px 0 12px; color:#f3f6fb; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  p, li { color:#cbd5e1; margin-bottom:10px; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .badge { font-family:var(--mono); font-size:11.5px; padding:4px 9px; border-radius:5px; border:1px solid var(--border); background:var(--card); color:#f3f6fb; }
+  .badge.lean { border-color:rgba(16,185,129,0.55); color:#34d399; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 30px; }
+  .btn { display:inline-block; padding:11px 18px; border-radius:8px; font-weight:700; font-size:14px; border:1px solid var(--border); color:#fff; background:var(--card); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#041310; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-family:var(--mono); font-size:12.8px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; }
+  th { color:var(--muted); font-size:11.5px; text-transform:uppercase; }
+  pre { background:#090d15; border:1px solid var(--border); border-radius:8px; padding:14px; overflow-x:auto; font-family:var(--mono); font-size:12.5px; color:#e2e8f0; margin:12px 0; }
+  .fig-grid { display:grid; grid-template-columns:1fr; gap:18px; margin:18px 0; }
+  .fig-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .fig-card img { width:100%; height:auto; border-radius:6px; background:#fff; }
+  .fig-card p { font-size:13px; color:var(--muted); margin:10px 0 0; }
+  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badges">
+    <span class="badge lean">LEAN 4.36.0 · 48 PUBLIC / 476 KERNEL THEOREMS · 0 SORRY</span>
+    <span class="badge">REAL openFDA FAERS 2004Q1–2026Q3</span>
+    <span class="badge">FDARADAR v0.1.0 · MIT</span>
+    <span class="badge">CLINICALTRIALS.GOV v2 · CHEMBL</span>
+    <span class="badge">ORCID 0009-0001-1223-2170</span>
+  </div>
+  <h1>FDARadar: Anytime-Valid <span>Sequential Pharmacovigilance</span> &amp; FDA Safety-Signal Auditor</h1>
+  <p>
+    <strong>Author:</strong> Fabien Pierret (Independent Researcher). Machine-checked Lean 4.36.0 proofs unifying sharp Manski-Rosenbaum differential under-reporting envelopes, &Gamma;-robust quarterly binomial-batch e-processes, Weber-invariant acceleration velocity, and a 4-pillar Chebyshev minimax veto (SIPS<sub>&infin;</sub>)—validated on 20 real openFDA / ClinicalTrials.gov drug-AE histories and deployed live at <strong>fda.wallstreetdebug.com</strong>.
+  </p>
+
+  <div class="cta-row">
+    <a class="btn primary" href="https://fda.wallstreetdebug.com" target="_blank" rel="noopener">Launch Live FDA Auditor</a>
+    <a class="btn" href="https://github.com/fabien-pierret/fdaradar-safety" target="_blank" rel="noopener">GitHub Repository (MIT)</a>
+    <a class="btn" href="./FDARadar_Preprint_Pierret_2026.pdf" target="_blank" rel="noopener">Download Preprint PDF</a>
+    <a class="btn" href="https://github.com/fabien-pierret/fdaradar-safety/blob/main/lean/FDARadarCore.lean" target="_blank" rel="noopener">Lean 4 Proof (0 sorry)</a>
+    <a class="btn" href="./llms.txt" target="_blank" rel="noopener">llms.txt</a>
+  </div>
+
+  <h2>1. Certified Results (Theorems 1–4 &amp; Real openFDA Benchmark)</h2>
+  <table>
+    <thead><tr><th>Theorem / Experiment</th><th>Classical Baseline Failure</th><th>FDARadar Certified Result</th><th>Verification</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Theorem 1 (Manski-Rosenbaum 2&times;2)</strong></td><td>Unshielded ROR/PRR distort under differential notoriety; no breakdown guarantee</td><td>Sharp ROR &amp; 2-param PRR envelopes; exact <strong>Unity Identity &Gamma;*<sub>PRR</sub>(1) = ROR<sub>obs</sub></strong></td><td>Lean 4 (1A–1C) + Exp 1 &amp; 4</td></tr>
+      <tr><td><strong>Theorem 2 (&Gamma;-Robust E-Process)</strong></td><td>Matched negative controls: <strong>75.0% FPR</strong> (ROR/BCPNN); 100% MC FWER at &Gamma;=1.5</td><td><strong>12.5% FPR</strong> (0.0% unconfounded; <strong>6&times; reduction</strong>); <strong>0.00%</strong> MC FWER (&Gamma;=1.5)</td><td>Lean 4 (2A–2C) + Exp 1 &amp; 2</td></tr>
+      <tr><td><strong>Theorem 3 (4-Pillar SIPS<sub>&infin;</sub> vs L<sub>p</sub>)</strong></td><td>L<sub>1</sub> catches only <strong>30.0%</strong> (3/10) &amp; L<sub>2</sub> <strong>50.0%</strong> (5/10) of FDA catalysts; misses Valsartan recall</td><td><strong>90.0% sensitivity (9/10)</strong>, <strong>+8.0Q median</strong> (+11.9Q mean) lead vs FDA action</td><td>Lean 4 (3A–3D) + Exp 1 &amp; 4</td></tr>
+      <tr><td><strong>Theorem 4 (Weber-Invariant Velocity)</strong></td><td>Naive raw-count velocity explodes <strong>1.625 &rarr; 16.250</strong> under 10&times; media surge</td><td>Share &amp; PRR velocities stay identically <strong>1.699823 (0.000% distortion)</strong></td><td>Lean 4 (4A–4C) + Exp 3</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Reproducible 300 DPI Benchmark Figures</h2>
+  <div class="fig-grid">
+    <div class="fig-card"><img src="./figures/fig1_historical_leadtime_cohort.png" alt="Historical FDA Lead Time and Cohort Comparison" /><p><strong>Figure 1 (Experiment 1):</strong> Strictly causal early-detection lead time (in quarters before official FDA action) across 10 historical safety catalysts and false-alarm comparison on 8 matched negative controls.</p></div>
+    <div class="fig-card"><img src="./figures/fig2_eprocess_trajectories.png" alt="Sequential E-Process Trajectories" /><p><strong>Figure 2 (Theorem 2):</strong> Quarterly anytime-valid &Gamma;-robust log e-process wealth trajectories crossing the Ville boundary log(1/&alpha;) years before FDA boxed warnings, contrasted with paired clean therapeutic-class controls.</p></div>
+    <div class="fig-card"><img src="./figures/fig3_peeking_fwer_notoriety.png" alt="Peeking FWER under Differential Notoriety" /><p><strong>Figure 3 (Experiment 2):</strong> 800-replicate &times; 40-quarter sequential peeking Monte Carlo showing 100% FWER collapse of naive ROR/BCPNN vs 0.00%–0.25% anytime-valid control by FDARadar.</p></div>
+    <div class="fig-card"><img src="./figures/fig4_manski_sensitivity_weber.png" alt="Manski-Rosenbaum Sensitivity and Weber Media-Surge Invariance" /><p><strong>Figure 4 (Theorems 1 &amp; 4):</strong> Sharp Manski-Rosenbaum breakdown curves across real openFDA cohort pairs and exact 0.000% Weber publicity-surge invariance on real Atorvastatin FAERS counts.</p></div>
+    <div class="fig-card"><img src="./figures/fig5_sips_vs_lp_single_pillar.png" alt="SIPS Minimax vs Finite-p Lp Blindness" /><p><strong>Figure 5 (Theorem 3):</strong> Analytical single-pillar blindness of finite-p power means L<sub>1</sub>–L<sub>4</sub> vs Chebyshev minimax SIPS<sub>&infin;</sub>, empirically confirmed on Valsartan's 2018 NDMA recall crisis.</p></div>
+  </div>
+
+  <h2>3. Quick Reproducibility Commands</h2>
+  <pre>git clone https://github.com/fabien-pierret/fdaradar-safety.git &amp;&amp; cd fdaradar-safety
+pip install -e ".[dev]"
+./lean/verify_lean.sh                       # 48 public (476 total) Lean 4.36.0 theorems, 0 sorry
+pytest -v                                   # 10/10 algebraic parity, parser &amp; CLI tests
+fdaradar audit --drug SEMAGLUTIDE --gamma 1.5</pre>
+
+  <footer>
+    Part of the <a href="https://wallstreetdebug.com">WallStreetDebug</a> open-research ecosystem (<a href="https://fda.wallstreetdebug.com">fda</a> · <a href="https://proof.wallstreetdebug.com">proof</a> · <a href="https://evolve.wallstreetdebug.com">evolve</a> · <a href="https://audit.wallstreetdebug.com">audit</a>) · Fabien Pierret (<a href="https://orcid.org/0009-0001-1223-2170">ORCID 0009-0001-1223-2170</a>) · MIT / CC BY 4.0.<br />
+    Data sourced from FDA openFDA (CC0), ClinicalTrials.gov API v2 (NLM), PubMed/NCBI, and ChEMBL (CC BY-SA 3.0). Research &amp; decision-support only; not medical advice.
+  </footer>
+</div>
+</body>
+</html>
