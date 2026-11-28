@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "FDARadar: Anytime-Valid Sequential Pharmacovigilance under Differential Underreporting with Machine-Checked Manski-Rosenbaum Envelopes and Minimax SIPS_infty Gating"
+message: "If you use FDARadar, its Lean 4 formal proofs, or the openFDA retrospective benchmark, please cite this work."
+type: software
+authors:
+  - family-names: Pierret
+    given-names: Fabien
+    orcid: "https://orcid.org/0009-0001-1223-2170"
+    email: fabien84.p@me.com
+    affiliation: "Independent Researcher (WallStreetDebug, New York City, USA)"
+repository-code: "https://github.com/fabien-pierret/fdaradar-safety"
+url: "https://fda.wallstreetdebug.com"
+license: MIT
+version: 0.1.0
+date-released: "2026-11-27"
+keywords:
+  - pharmacovigilance
+  - openFDA
+  - FAERS
+  - anytime-valid inference
+  - e-process
+  - Manski-Rosenbaum bounds
+  - Lean 4
+  - formal verification
+  - minimax gating

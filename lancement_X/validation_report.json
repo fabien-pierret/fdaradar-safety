@@ -1,0 +1,50 @@
+[
+  {
+    "wave": 1,
+    "slug": "vague_1_anytime_valid_faers",
+    "date_plan": "Samedi 5 juin 2027 \u00b7 15h00 NY",
+    "posts": 9,
+    "post1_has_link": false,
+    "max_weighted_chars": 274,
+    "cover_size": [
+      2500,
+      1000
+    ],
+    "figures": [
+      "02_fig1_historical_leadtime_cohort.png",
+      "03_fig2_eprocess_trajectories.png"
+    ]
+  },
+  {
+    "wave": 2,
+    "slug": "vague_2_manski_weber_notoriety",
+    "date_plan": "Samedi 12 juin 2027 \u00b7 15h00 NY",
+    "posts": 9,
+    "post1_has_link": false,
+    "max_weighted_chars": 254,
+    "cover_size": [
+      2500,
+      1000
+    ],
+    "figures": [
+      "02_fig3_peeking_fwer_notoriety.png",
+      "03_fig4_manski_sensitivity_weber.png"
+    ]
+  },
+  {
+    "wave": 3,
+    "slug": "vague_3_sips_minimax_valsartan_saas",
+    "date_plan": "Samedi 19 juin 2027 \u00b7 15h00 NY",
+    "posts": 9,
+    "post1_has_link": false,
+    "max_weighted_chars": 262,
+    "cover_size": [
+      2500,
+      1000
+    ],
+    "figures": [
+      "02_fig5_sips_vs_lp_single_pillar.png",
+      "03_fig1_historical_leadtime_cohort.png"
+    ]
+  }
+]

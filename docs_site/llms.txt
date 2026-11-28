@@ -1,0 +1,57 @@
+# FDARadar — Sequential Pharmacovigilance & Safety-Signal Auditor (`llms.txt`)
+
+> Author: Fabien Pierret (Independent Researcher · ORCID: https://orcid.org/0009-0001-1223-2170)
+> Live Edge Auditor: https://fda.wallstreetdebug.com
+> GitHub Repository (MIT): https://github.com/fabien-pierret/fdaradar-safety
+> GitHub Pages Paper Showcase: https://fabien-pierret.github.io/fdaradar-safety/
+> Preprint Status: Camera-ready PDF & arXiv/HAL/Zenodo submission archive ready (DOI pending deposition)
+> WallStreetDebug Ecosystem: https://wallstreetdebug.com | https://audit.wallstreetdebug.com | https://evolve.wallstreetdebug.com | https://proof.wallstreetdebug.com
+> SaaS Plans: Healthcare Investor Pro ($29/mo) https://buy.stripe.com/00w00j4Mu3hn2Gk5pk5c401 · Pharma/Quant Desk 5 Seats ($199/mo) https://buy.stripe.com/6oUbJ192K4lrft67xs5c402
+
+## Core Scientific Contribution (November 27, 2026)
+
+FDARadar is the first formally verified sequential pharmacovigilance architecture unifying three mathematically coupled defenses over quarterly FDA Adverse Event Reporting System (FAERS), FDA Enforcement Recalls, FDA Structured Product Labels (SPL), and ClinicalTrials.gov safety-termination streams:
+
+1. **Manski-Rosenbaum Partial-Identification Sensitivity Envelopes & Breakdown Points (Theorems 1A-1C):** Exact sharp identification bounds on Reporting Odds Ratio (`ROR`) and general 2-parameter Proportional Reporting Ratio (`PRR`) under differential under-reporting / notoriety distortion `Gamma >= 1`, closed-form breakdown points `Gamma*_ROR(tau)` and `Gamma*_PRR(tau)`, the exact Unity Breakdown Identity `Gamma*_PRR(1) = ROR_obs`, and the exact `ROR - PRR` algebraic gap.
+2. **Gamma-Robust Composite-Null Anytime-Valid E-Process (Theorems 2A-2C):** Sequential quarterly binomial-batch mixture supermartingale over odds-scaled composite null `p0(Gamma; r0) = (Gamma * r0) / (1 - r0 + Gamma * r0)` with Wilson upper-confidence-bound comparator safeguard (Layer 2) and exact finite-horizon Ville inequality `P(exists t <= T, M_t >= 1/alpha) <= alpha` under arbitrary adaptive stopping—eliminating quarterly repeated-peeking FWER inflation (20Q independent peeking > 64% false-alarm explosion).
+3. **4-Pillar Chebyshev Minimax Safety Veto `SIPS_infty` & Universal Finite-p `L_p` Blindness (Theorems 3A-3D):** Global uniqueness (if-and-only-if) of `SIPS_infty(r) = max(r1, r2, r3, r4)` across Disproportionality/E-Process (P1), Weber-Invariant Quarterly Acceleration (P2), Clinical Severity Escalation (P3), and FDA Recall / Boxed-Warning / ClinicalTrials Concordance (P4). Every finite-p weighted power mean `L_p (p >= 1)` silently misses single-pillar catastrophic safety crises (e.g., sudden Class I / NDMA recalls) above sharp blind thresholds `tau_p`.
+4. **Weber-Effect & Media-Surge Double-Scaling Invariance (Theorems 4A-4C):** Exact invariance of quarterly reaction-share velocity and PRR velocity under arbitrary multiplicative brand-wide publicity surges `k_1, k_2 > 0`, contrasting with exact linear divergence of naive raw-count velocity.
+
+## Machine-Checked Lean 4.36.0 Formal Certificate (`lean/FDARadarCore.lean`)
+- Toolchain: `leanprover/lean4:v4.36.0` (Apple Silicon M4 Max)
+- Public Theorems: **48** (Total Kernel Theorems including private lemmas: **476**)
+- `sorry` count: **0** · Compiler warnings: **0** · External dependencies: **0**
+- Kernel axioms exclusively: `[propext, Classical.choice, Quot.sound]`
+- Independent 2-Agent Audit (`Statement Auditor` + `Math Fidelity Referee`): 100% of Critical, Major, and Minor findings remediated and verified by 4-stage fail-closed `lean/verify_lean.sh` (including `.olean` `Lean.collectAxioms` check).
+- File SHA-256: `673d3530193b1e7ee60df976bf8c6427fa1347dd0d1e724216983c5b518662df`
+
+## Reproducible Real-Data openFDA / ClinicalTrials.gov / ChEMBL Benchmark
+- Results manifest SHA-256 (`sim/results/all_experiments.json`): `bc277ab99788af95baebba3175b41277bc2aa03ad2bc0f4eb541af849ac16d2a`
+- Dataset: 8,356 real FAERS reporting days (2004Q1-2026Q3), 300 ChEMBL drug warnings, 20 drug-AE pairs (10 historical FDA Boxed Warning / Recall catalysts evaluated with strictly causal pre-action cutoffs, 8 matched therapeutic-class negative controls, 2 live 2026 active surveillance watchlists: Semaglutide/Ozempic `IMPAIRED GASTRIC EMPTYING` [4,272 reports] and Finasteride/Propecia `SUICIDAL IDEATION` [1,696 reports]).
+- **Historical FDA Catalysts (10, strictly causal cutoff):** `FDARadar SIPS_infty` achieves **90.0% sensitivity (9/10)** vs **30.0% (`L_1`)** and **50.0% (`L_2`)**, with median early-detection lead time **+8.0 quarters (2.0 years)** and mean **+11.9 quarters** (`+32Q` Montelukast, `+27Q` Pioglitazone, `+16Q` Ciprofloxacin, `+8Q` Varenicline & Canagliflozin, `+4Q` Dabigatran, `0Q` Valsartan NDMA recall & Ranitidine; Tofacitinib PE pre-2019Q3 is an honest RCT-first FAERS lag miss).
+- **Matched Negative Controls (8):** `FDARadar` E-Process (`Gamma = 1.5, alpha = 0.05`) achieves **12.5% FPR (1/8; 0/7 = 0.0% excluding Actos-co-prescribed Sitagliptin)** vs **25.0% Naive PRR**, **75.0% Naive ROR**, and **75.0% Naive BCPNN** (6x fewer false alarms than ROR/BCPNN).
+- **Monte Carlo Peeking Control (800 reps x 40 quarters):** Under `Gamma_true = 1.5`, Naive ROR/BCPNN suffer **100.0%** FWER and Naive PRR **26.12%**, while `FDARadar (Gamma = 1.5)` holds **0.00%**. Under `Gamma_true = 2.0`, Naive ROR/BCPNN hit **100.0%** and Naive PRR **89.62%**, while `FDARadar (Gamma = 2.0)` holds **0.25%**.
+- **Weber Media-Surge Stress Test (real Atorvastatin, k = 1..10):** Naive raw-count velocity explodes `1.625 -> 16.250`; `FDARadar` share & PRR velocities remain identically `1.699823` (**0.000% distortion**).
+
+## Live Edge API Endpoints (`https://fda.wallstreetdebug.com`)
+- `GET /` — Interactive single-bar FDA Safety Signal Auditor UI (0-100 SIPS_infty score, 4-pillar traffic lights, Manski-Rosenbaum envelope, quarterly FAERS trend SVG, shareable X PNG card)
+- `GET /api/health` — Service health, Lean 4 certificate hash, and benchmark summary
+- `GET /api/cohort` — Full 20-pair real openFDA benchmark manifest & summary metrics
+- `GET /api/audit?drug=<NAME>&reaction=<OPTIONAL_MEDDRA_PT>&gamma=<1.0..5.0>&alpha=<0.01..0.2>` — Instant edge audit for cohort drugs or live openFDA + ClinicalTrials.gov v2 audit for any generic/brand drug name
+- `GET /llms.txt` — This machine-readable AEO context manifest
+
+## Traffic-Light Regimes (Gap-Free, Aligned with Lean 4 Closed-Safe / Strict-Alert)
+- `GREEN`: `0.0 <= SIPS <= 40.0` (Clean / Within Gamma-robust null)
+- `ORANGE`: `40.0 < SIPS <= 70.0` (Elevated Surveillance / Early Watch)
+- `RED`: `70.0 < SIPS <= 100.0` (Minimax Safety Signal / Veto Triggered)
+
+## Prior Published WallStreetDebug CERN Zenodo DOIs
+- Software Suite v1.0.0: https://doi.org/10.5281/zenodo.24591062
+- Paper 1 (Heavy-Tail Q-DSR_nu): https://doi.org/10.5281/zenodo.24591340
+- Paper 2 (LLM Contextuality-Signaling): https://doi.org/10.5281/zenodo.24591378
+- Paper 3 (Minimax SIPS_inf & Welch-MIA): https://doi.org/10.5281/zenodo.24591422
+- Paper 4 (EvolveGuard & Slepian Reversal): https://doi.org/10.5281/zenodo.24608677 (HAL: hal-05886204v1)
+- Paper 5 (Proof-CI / Verify-RSI): https://doi.org/10.5281/zenodo.24614087 (HAL: hal-05886244v1)
+
+## Data Attribution
+Public regulatory data sourced live from FDA openFDA (https://open.fda.gov, CC0 — not an FDA-validated clinical tool), ClinicalTrials.gov API v2 (U.S. National Library of Medicine), PubMed/NCBI, and ChEMBL (EMBL-EBI, CC BY-SA 3.0). Research and financial/pharmacovigilance decision-support tool only; not medical advice.

@@ -1,0 +1,38 @@
+# Raw cached API pulls & temporary literature dumps (reproducible via scripts)
+data/raw/
+tmp_lit/
+.licenses/
+
+# Python build & test artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
+
+# Node / Cloudflare Worker artifacts
+saas_cloudflare/node_modules/
+saas_cloudflare/.wrangler/
+saas_cloudflare/dist/
+saas_cloudflare/src/generated/
+
+# Lean build artifacts
+lean/*.olean
+lean/*.ilean
+lean/*.c
+lean/.lake/
+
+# LaTeX build intermediates (keep final PDF & submission tar.gz)
+paper_latex/*.aux
+paper_latex/*.log
+paper_latex/*.out
+paper_latex/*.toc
+paper_latex/*.blg
+paper_latex/*.fls
+paper_latex/*.fdb_latexmk
+
+# macOS clutter
+.DS_Store
+._*
