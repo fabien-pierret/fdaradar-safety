@@ -1,6 +1,6 @@
 # FDARadar — Sequential Pharmacovigilance & Safety-Signal Auditor (`llms.txt`)
 
-> Author: Fabien Pierret (Independent Researcher · ORCID: https://orcid.org/0009-0001-1223-2170)
+> Author: Fabien Pierret (Independent Researcher · ORCID: https://orcid.org/0009-0001-1223-2170 · X: https://x.com/SiliconDeskHQ)
 > Live Edge Auditor: https://fda.wallstreetdebug.com
 > GitHub Repository (MIT): https://github.com/fabien-pierret/fdaradar-safety
 > GitHub Pages Paper Showcase: https://fabien-pierret.github.io/fdaradar-safety/

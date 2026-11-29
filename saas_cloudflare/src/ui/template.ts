@@ -26,6 +26,31 @@ function esc(s: string): string {
 }
 
 export function renderFDARadarHtml(cfg: TemplateConfig): string {
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "FDARadar — Sequential Pharmacovigilance & FDA Safety-Signal Auditor",
+    applicationCategory: "HealthApplication",
+    operatingSystem: "Web, Python CLI",
+    url: "https://fda.wallstreetdebug.com/",
+    image: "https://fda.wallstreetdebug.com/og-image.png",
+    softwareVersion: cfg.APP_VERSION,
+    codeRepository: cfg.GITHUB_REPO_URL,
+    license: "https://opensource.org/licenses/MIT",
+    author: {
+      "@type": "Person",
+      name: "Fabien Pierret",
+      sameAs: [cfg.ORCID_URL, "https://x.com/SiliconDeskHQ"],
+    },
+    offers: [
+      { "@type": "Offer", name: "Free Public Auditor", price: "0", priceCurrency: "USD" },
+      { "@type": "Offer", name: "Healthcare Investor Pro", price: "29", priceCurrency: "USD" },
+      { "@type": "Offer", name: "Pharma / Quant Desk (5 Seats)", price: "199", priceCurrency: "USD" },
+    ],
+    description:
+      "Anytime-valid sequential FDA FAERS pharmacovigilance & Manski-Rosenbaum notoriety-shielded safety-signal auditor with 4-pillar SIPS-infinity veto and 48 machine-checked Lean 4.36.0 theorems (0 sorry).",
+  });
+
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -34,11 +59,22 @@ export function renderFDARadarHtml(cfg: TemplateConfig): string {
 <title>FDARadar — Sequential Pharmacovigilance &amp; FDA Safety-Signal Auditor (Lean 4 Verified)</title>
 <meta name="description" content="Instant anytime-valid FDA FAERS safety-signal auditor with Manski-Rosenbaum notoriety bounds, 4-pillar Chebyshev minimax veto (SIPS_infty), live openFDA &amp; ClinicalTrials.gov v2 telemetry, and 48 machine-checked Lean 4.36.0 theorems (0 sorry)." />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="canonical" href="https://fda.wallstreetdebug.com/" />
 <link rel="alternate" type="text/plain" title="LLMs AEO Context" href="/llms.txt" />
 <meta property="og:title" content="FDARadar — Sequential Pharmacovigilance &amp; FDA Safety-Signal Auditor" />
 <meta property="og:description" content="Enter any FDA drug or brand name to compute its 0-100 SIPS_infty Safety Signal Score, 4-pillar traffic lights, Manski-Rosenbaum breakdown point, and quarterly FAERS e-process trajectory." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://fda.wallstreetdebug.com" />
+<meta property="og:url" content="https://fda.wallstreetdebug.com/" />
+<meta property="og:image" content="https://fda.wallstreetdebug.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@SiliconDeskHQ" />
+<meta name="twitter:creator" content="@SiliconDeskHQ" />
+<meta name="twitter:title" content="FDARadar — Sequential Pharmacovigilance &amp; FDA Safety-Signal Auditor" />
+<meta name="twitter:description" content="Anytime-valid FAERS e-process &amp; Manski-Rosenbaum notoriety shield over live openFDA. 48 Lean 4.36 theorems (0 sorry), +8.0Q median early warning lead." />
+<meta name="twitter:image" content="https://fda.wallstreetdebug.com/og-image.png" />
+<script type="application/ld+json">${jsonLd}</script>
 <style>
   :root {
     --bg: #080b11;
@@ -414,7 +450,7 @@ export function renderFDARadarHtml(cfg: TemplateConfig): string {
     <div class="panel" style="margin-top:16px;">
       <h2>
         <span>Shareable 𝕏 Safety Signal Card</span>
-        <span style="font-family:var(--mono);font-size:11.5px;color:#93a3bc;">1200&times;675 PNG · @Jeff2k3y · fda.wallstreetdebug.com</span>
+        <span style="font-family:var(--mono);font-size:11.5px;color:#93a3bc;">1200&times;675 PNG · @SiliconDeskHQ · fda.wallstreetdebug.com</span>
       </h2>
       <div class="share-row">
         <button type="button" id="downloadCardBtn" class="btn-sec">Download PNG Card</button>
@@ -480,10 +516,11 @@ export function renderFDARadarHtml(cfg: TemplateConfig): string {
 
   <footer>
     <div>
-      <strong>FDARadar</strong> · Author: Fabien Pierret (<a href="${esc(cfg.ORCID_URL)}" target="_blank" rel="noopener">ORCID 0009-0001-1223-2170</a> · <a href="https://x.com/Jeff2k3y" target="_blank" rel="noopener">@Jeff2k3y</a>) ·
+      <strong>FDARadar</strong> · Author: Fabien Pierret (<a href="${esc(cfg.ORCID_URL)}" target="_blank" rel="noopener">ORCID 0009-0001-1223-2170</a> · <a href="https://x.com/SiliconDeskHQ" target="_blank" rel="noopener">@SiliconDeskHQ</a>) ·
       <a href="${esc(cfg.GITHUB_REPO_URL)}" target="_blank" rel="noopener">GitHub MIT</a> ·
       <a href="${esc(cfg.PAGES_URL)}" target="_blank" rel="noopener">Preprint PDF &amp; Figures</a> ·
       <a href="/llms.txt" target="_blank" rel="noopener">llms.txt</a> ·
+      <a href="/sitemap.xml">Sitemap</a> ·
       <a href="${esc(cfg.GUMROAD_SUBSCRIBE_URL)}" target="_blank" rel="noopener">Gumroad Alt</a>
     </div>
     <div>

@@ -332,7 +332,7 @@ function drawShareCard(data: AuditApiResponse): void {
   // Footer watermark
   ctx.fillStyle = "#93a3bc";
   ctx.font = "bold 18px Menlo, monospace";
-  ctx.fillText("@Jeff2k3y  ·  fda.wallstreetdebug.com  ·  openFDA FAERS + ClinicalTrials.gov v2", 52, 642);
+  ctx.fillText("@SiliconDeskHQ  ·  fda.wallstreetdebug.com  ·  openFDA FAERS + ClinicalTrials.gov v2", 52, 642);
   ctx.fillStyle = "#34d399";
   ctx.textAlign = "right";
   ctx.fillText("48 Lean 4 Theorems · 0 sorry · MIT", W - 52, 642);
